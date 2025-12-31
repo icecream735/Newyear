@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元旦祝福</title>
+    <meta name="description" content="纯前端静态新年祝福页面，仅供娱乐，不涉及任何交易">
+    <meta name="keywords" content="新年祝福,元旦快乐,2026祝福">
+    <meta name="robots" content="index, follow">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4A235A, #922B21);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+        
+        .container {
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 20px;
+            padding: clamp(15px, 4vw, 25px);
+            width: 100%;
+            max-width: min(500px, 90vw);
+            box-shadow: 0 0 30px rgba(155, 89, 182, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            min-height: min(600px, 90vh);
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 添加滚动条美化 */
+        .container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .container::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #9B59B6, #E74C3C);
+            border-radius: 3px;
+        }
+        
+        .step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: min(550px, 85vh);
+            padding: 10px 0;
+        }
+        
+        .step-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        
+        .newyear-text {
+            font-size: clamp(2.2rem, 6vw, 3.2rem); /* 调小字体大小 */
+            font-weight: bold;
+            margin-bottom: clamp(10px, 3vw, 15px);
+            background: linear-gradient(45deg, #9B59B6, #E74C3C, #F39C12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 5s ease infinite;
+            background-size: 400% 400%;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.2;
+            padding: 0 clamp(5px, 2vw, 10px);
+            white-space: nowrap; /* 确保永远在一行显示 */
+            overflow: hidden; /* 防止溢出 */
+            text-overflow: ellipsis; /* 如果文字太长显示省略号 */
+            width: 100%; /* 确保宽度100% */
+        }
+        
+        .message {
+            font-size: clamp(1.3rem, 4.5vw, 1.6rem); /* 进一步增大字体 */
+            margin-bottom: clamp(15px, 4vw, 20px);
+            line-height: 1.6;
+            color: #f0f0f0;
+            padding: 0 clamp(8px, 3vw, 15px);
+            font-weight: 500;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 15px);
+            flex-wrap: wrap;
+            margin-top: clamp(15px, 4vw, 20px);
+            padding: clamp(8px, 2vw, 10px) 0;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #9B59B6, #E74C3C);
+            color: white;
+            border: none;
+            padding: clamp(10px, 3vw, 12px) clamp(20px, 4vw, 25px);
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+            min-width: clamp(110px, 30vw, 120px);
+        }
+        
+        /* 放弃领取按钮特殊样式 */
+        .giveup-btn {
+            background: linear-gradient(45deg, #6c757d, #adb5bd);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+        
+        .giveup-btn:hover {
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.6);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(155, 89, 182, 0.6);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .icon {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            margin: clamp(10px, 3vw, 15px) 0;
+            text-shadow: 0 0 20px rgba(155, 89, 182, 0.8);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .wish-text {
+            font-style: italic;
+            color: #F39C12;
+            margin: clamp(12px, 3vw, 15px) 0;
+            padding: clamp(10px, 3vw, 15px);
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #F39C12;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+            line-height: 1.5;
+        }
+        
+        /* 最后一页的小字祝福语 */
+        .final-wish-text {
+            font-style: italic;
+            color: #F39C12;
+            margin: clamp(10px, 3vw, 15px) 0;
+            padding: clamp(8px, 2vw, 12px);
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #F39C12;
+            font-size: clamp(0.9rem, 3vw, 1.1rem); /* 调小字体 */
+            line-height: 1.4;
+        }
+        
+        .redpacket-amount {
+            font-size: clamp(1.8rem, 6vw, 2.3rem);
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: clamp(8px, 2vw, 10px) 0;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .redpacket-info {
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            color: #f0f0f0;
+            margin: clamp(4px, 1vw, 5px) 0;
+            opacity: 0.8;
+        }
+        
+        /* 好运按钮样式 */
+        .luck-btn-container {
+            position: relative;
+            min-height: clamp(250px, 40vh, 320px);
+            margin: clamp(15px, 4vw, 25px) 0;
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(8px, 2vw, 15px);
+        }
+        
+        .luck-btn {
+            background: linear-gradient(45deg, #8E44AD, #9B59B6);
+            color: white;
+            border: 2px solid #F1C40F;
+            padding: clamp(10px, 3vw, 12px) clamp(15px, 3vw, 18px);
+            font-size: clamp(1rem, 3.5vw, 1.15rem);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+            z-index: 2;
+            min-width: clamp(110px, 30vw, 130px);
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .luck-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(241, 196, 15, 0.6);
+        }
+        
+        /* 祝福语逐行显示 */
+        .blessing-line {
+            opacity: 0;
+            transform: translateY(20px);
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            margin: clamp(10px, 2vw, 12px) 0;
+            padding: 0 clamp(10px, 3vw, 15px);
+            transition: all 1s ease;
+            min-height: clamp(35px, 8vw, 40px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .blessing-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .star {
+            position: fixed;
+            color: #F1C40F;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* 红包图标动画 */
+        .redpacket-icon {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            margin: clamp(10px, 3vw, 15px) 0;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+            animation: redpacketFloat 2s ease-in-out infinite;
+        }
+        
+        /* 新增：新年快乐超大字样式 - 使用和2026一样的渐变色 */
+        .newyear-big-text {
+            font-size: clamp(4rem, 12vw, 6rem); /* 超大字号 */
+            font-weight: bold;
+            margin: clamp(20px, 6vw, 35px) 0 clamp(15px, 4vw, 20px) 0;
+            background: linear-gradient(45deg, #9B59B6, #E74C3C, #F39C12); /* 和上面2026一样的渐变色 */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 5s ease infinite; /* 和上面2026一样的动画 */
+            background-size: 400% 400%;
+            font-family: 'Arial Black', sans-serif;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(155, 89, 182, 0.4);
+            letter-spacing: 2px;
+        }
+        
+        /* 新增：大祝福语样式 */
+        .newyear-wish {
+            font-size: clamp(1.8rem, 6vw, 2.5rem); /* 字体放大 */
+            margin: clamp(15px, 4vw, 25px) 0 clamp(20px, 5vw, 30px) 0;
+            color: #f8f9fa;
+            line-height: 1.4;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 新增：延迟显示类 */
+        .delayed-show {
+            opacity: 0;
+            animation: delayedFadeIn 1s ease 3s forwards;
+        }
+        
+        /* 原有祝福语的容器 */
+        .original-wish-container {
+            margin-top: clamp(15px, 4vw, 20px);
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-8px) rotate(5deg); }
+        }
+        
+        @keyframes redpacketFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(-10deg); 
+            }
+            25% { 
+                transform: translateY(-15px) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-10px) rotate(10deg); 
+            }
+            75% { 
+                transform: translateY(-8px) rotate(5deg); 
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 闪光动画 */
+        @keyframes flash {
+            0% { box-shadow: 0 0 10px #F1C40F; }
+            50% { box-shadow: 0 0 30px #F1C40F, 0 0 40px #F1C40F; }
+            100% { box-shadow: 0 0 10px #F1C40F; }
+        }
+        
+        @keyframes disappear {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.4); }
+            100% { opacity: 0; transform: scale(1.6); }
+        }
+        
+        .luck-btn.flashing {
+            animation: flash 0.5s ease-out;
+        }
+        
+        .luck-btn.disappearing {
+            animation: disappear 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        /* 按钮延迟显示动画 */
+        .delayed-btn {
+            opacity: 0;
+            animation: delayedFadeIn 1s ease 0.6s forwards; /* 改为0.6s后显示 */
+        }
+        
+        .delayed-btn-restart {
+            opacity: 0;
+            animation: delayedFadeIn 1s ease 1.5s forwards; /* 最后一页保持1.5s后显示 */
+        }
+        
+        @keyframes delayedFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 响应式设计优化 - 使用媒体查询作为补充 */
+        @media (max-width: 480px) {
+            .newyear-text {
+                font-size: clamp(1.8rem, 5.5vw, 2.5rem); /* 进一步调小移动端字体 */
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .newyear-big-text {
+                font-size: clamp(3rem, 10vw, 4.5rem);
+            }
+            
+            .newyear-wish {
+                font-size: clamp(1.5rem, 5vw, 2rem);
+            }
+            
+            .message {
+                font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+                line-height: 1.5;
+            }
+            
+            .container {
+                padding: 12px;
+                border-radius: 15px;
+            }
+            
+            .luck-btn {
+                min-width: 45%;
+                margin: 5px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .newyear-text {
+                font-size: clamp(1.6rem, 5vw, 2rem);
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .newyear-big-text {
+                font-size: clamp(2.5rem, 8vw, 3.5rem);
+            }
+            
+            .newyear-wish {
+                font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+            }
+            
+            .message {
+                font-size: clamp(1.1rem, 4vw, 1.3rem);
+            }
+            
+            .luck-btn {
+                min-width: 42%;
+                font-size: 0.95rem;
+                padding: 8px 10px;
+            }
+        }
+        
+        /* 极小屏幕特殊处理 */
+        @media (max-width: 320px) {
+            .newyear-text {
+                font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .newyear-big-text {
+                font-size: clamp(2.2rem, 7vw, 3rem);
+            }
+            
+            .newyear-wish {
+                font-size: clamp(1.2rem, 4vw, 1.4rem);
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+        
+        /* 横屏适配 */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                max-height: 85vh;
+                min-height: 450px;
+            }
+            
+            .step {
+                min-height: 400px;
+                padding: 5px 0;
+            }
+            
+            .newyear-text {
+                font-size: clamp(1.8rem, 4.5vw, 2.2rem);
+                margin-bottom: 8px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .newyear-big-text {
+                font-size: clamp(2.5rem, 6vw, 3rem);
+                margin: 15px 0 10px 0;
+            }
+            
+            .newyear-wish {
+                font-size: clamp(1.3rem, 4vw, 1.5rem);
+                margin: 10px 0 15px 0;
+            }
+            
+            .message {
+                font-size: clamp(1rem, 3.5vw, 1.1rem);
+                margin-bottom: 10px;
+            }
+            
+            .luck-btn-container {
+                min-height: 200px;
+                margin: 10px 0;
+            }
+            
+            .btn-container {
+                margin-top: 8px;
+            }
+        }
+        
+        /* 特大屏幕适配 */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 550px;
+            }
+            
+            .newyear-text {
+                font-size: 3rem; /* 调小大屏幕上的字体 */
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            
+            .newyear-big-text {
+                font-size: 5.5rem;
+            }
+            
+            .newyear-wish {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* 超高屏幕适配 */
+        @media (min-height: 900px) {
+            .step {
+                min-height: 650px;
+            }
+        }
+        
+        /* 防止文字换行的通用处理 */
+        @media (max-width: 400px) {
+            .newyear-text {
+                font-size: 1.8rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            
+            .newyear-big-text {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 第一步：新年开场 -->
+        <div id="step1" class="step">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                <div class="icon">🎉</div>
+                <p class="message">新年快乐！<br>
+                               新的一年，新的开始~</p>
+            </div>
+            <div class="btn-container">
+                <button class="btn delayed-btn" onclick="nextStep(2)">开启新年之旅</button>
+            </div>
+        </div>
+        
+        <!-- 第二步：好运收集 -->
+        <div id="step2" class="step hidden">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                <p class="message">好运砸向了你~快来全部收下！</p>
+                <div class="luck-btn-container" id="luckContainer">
+                    <button class="luck-btn" onclick="collectLuck('暴富', this)">暴富</button>
+                    <button class="luck-btn" onclick="collectLuck('桃花', this)">桃花</button>
+                    <button class="luck-btn" onclick="collectLuck('逢考必过', this)">逢考必过</button>
+                    <button class="luck-btn" onclick="collectLuck('幸福', this)">幸福</button>
+                    <button class="luck-btn" onclick="collectLuck('健康', this)">健康</button>
+                    <button class="luck-btn" onclick="collectLuck('梦想成真', this)">梦想成真</button>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn hidden" id="collectedBtn" onclick="nextStep(3)">已接好运</button>
+            </div>
+        </div>
+        
+        <!-- 第三步：祝福语 -->
+        <div id="step3" class="step hidden">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                <div class="icon">✨</div>
+                <div id="blessingText">
+                    <p class="blessing-line" id="line1">新的一年，</p>
+                    <p class="blessing-line" id="line2">好事会发生，</p>
+                    <p class="blessing-line" id="line3">温柔会发生，</p>
+                    <p class="blessing-line" id="line4">浪漫亦会发生！</p>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn hidden" id="receiveBlessingBtn" onclick="nextStep(4)">收下祝福</button>
+            </div>
+        </div>
+        
+        <!-- 第四步：过渡页面 -->
+        <div id="step4" class="step hidden">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                <div class="redpacket-icon">˶╹ꇴ╹˶</div>
+                <p class="message">别走，没完~<br>
+                                                            其实还有小红包给你哦！</p>
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="nextStep(5)">看看红包</button>
+            </div>
+        </div>
+        
+        <!-- 第五步：红包页面 -->
+        <div id="step5" class="step hidden">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                <div class="redpacket-icon">💰</div>
+                
+                <!-- 红包领取前的显示区域 -->
+                <div id="redpacketBefore">
+                    <p class="message">新年红包来啦！看看你能抽多少？</p>
+                </div>
+                
+                <!-- 红包领取后的显示区域 -->
+                <div id="redpacketAfter" class="hidden">
+                    <p class="redpacket-amount" id="redpacketAmount"></p>
+                    <p class="redpacket-info" id="redpacketInfo"></p>
+                    <p class="message" id="redpacketMessage"></p>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn" id="redpacketActionBtn" onclick="showRedpacket()">领取红包</button>
+                <button class="btn giveup-btn" id="giveupBtn" onclick="giveupRedpacket()">放弃领取</button>
+                <button class="btn hidden" id="continueBtn" onclick="nextStep(6)">继续</button>
+            </div>
+        </div>
+        
+        <!-- 第六步：结束页面（已修改） -->
+        <div id="step6" class="step hidden">
+            <div class="step-content">
+                <h1 class="newyear-text">☆*::*𝟸𝟶𝟸𝟼*::*☆</h1>
+                
+                <!-- 新增：新年快乐超大字 -->
+                <div class="newyear-big-text">新年快乐</div>
+                
+                <!-- 新增：大祝福语 -->
+                <div class="newyear-wish">平安喜乐，万事顺遂</div>
+                
+                <!-- 原有祝福语区域，立即显示，字体调小 -->
+                <div class="original-wish-container">
+                    <p class="final-wish-text">
+                        不对我说句"新年快乐"吗？<br>
+                        下一次可要等365天之后了！
+                    </p>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn hidden delayed-btn-restart" id="restartBtn" onclick="restart()">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 红包数据
+        let redpacketData = {
+            firstAmount: null,
+            redpacketCount: 0,
+            currentAmount: null
+        };
+        
+        let collectedLucks = 0;
+        let starsInterval = null;
+        let isTransitioning = false;
+        let blessingAnimationTimeout = null;
+        
+        // 创建飘落的星星
+        function createStars() {
+            const container = document.body;
+            const starCount = Math.min(8, Math.floor(window.innerWidth / 100));
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '✦';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = '-30px';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = Math.random() * 1 + 's';
+                container.appendChild(star);
+                
+                setTimeout(() => {
+                    if (star.parentNode) {
+                        star.parentNode.removeChild(star);
+                    }
+                }, 5000);
+            }
+        }
+        
+        // 初始化星星动画
+        function initStars() {
+            if (starsInterval) {
+                clearInterval(starsInterval);
+            }
+            createStars();
+            starsInterval = setInterval(createStars, 1800);
+        }
+        
+        // 从localStorage加载数据
+        function loadRedpacketData() {
+            const savedData = localStorage.getItem('newyearRedpacketData');
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    // 确保数据格式正确
+                    return {
+                        firstAmount: parsedData.firstAmount !== undefined ? parsedData.firstAmount : null,
+                        redpacketCount: parseInt(parsedData.redpacketCount) || 0,
+                        currentAmount: parsedData.currentAmount !== undefined ? parsedData.currentAmount : null
+                    };
+                } catch (e) {
+                    console.log('解析数据失败，使用默认值');
+                }
+            }
+            return {
+                firstAmount: null,
+                redpacketCount: 0,
+                currentAmount: null
+            };
+        }
+        
+        // 保存数据
+        function saveRedpacketData(data) {
+            localStorage.setItem('newyearRedpacketData', JSON.stringify(data));
+        }
+        
+        // 生成随机红包金额 (0~5元，两位小数)
+        function generateRedpacketAmount() {
+            // 生成0~5之间的随机数，保留两位小数
+            const amount = Math.random() * 5;
+            return parseFloat(amount.toFixed(2));
+        }
+        
+        // 隐藏所有步骤
+        function hideAllSteps() {
+            for (let i = 1; i <= 6; i++) {
+                const step = document.getElementById(`step${i}`);
+                if (step) {
+                    step.classList.add('hidden');
+                    step.classList.remove('fade-out', 'fade-in');
+                }
+            }
+        }
+        
+        // 重置祝福语显示
+        function resetBlessingLines() {
+            const lines = [
+                document.getElementById('line1'),
+                document.getElementById('line2'),
+                document.getElementById('line3'),
+                document.getElementById('line4')
+            ];
+            
+            // 重置所有行
+            lines.forEach(line => {
+                line.classList.remove('show');
+                // 强制重新渲染
+                line.style.display = 'none';
+                setTimeout(() => {
+                    line.style.display = 'block';
+                }, 10);
+            });
+            
+            // 隐藏按钮
+            document.getElementById('receiveBlessingBtn').classList.add('hidden');
+        }
+        
+        // 下一步 - 平滑过渡
+        function nextStep(stepNum) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            const currentStep = document.querySelector('.step:not(.hidden)') || document.getElementById('step1');
+            
+            // 如果是第一步，直接淡入下一步
+            if (currentStep.id === 'step1' && !currentStep.classList.contains('hidden')) {
+                currentStep.classList.add('fade-out');
+            } else if (currentStep) {
+                currentStep.classList.add('fade-out');
+            }
+            
+            // 等待淡出动画完成
+            setTimeout(() => {
+                hideAllSteps();
+                
+                const nextStepElement = document.getElementById(`step${stepNum}`);
+                if (nextStepElement) {
+                    nextStepElement.classList.remove('hidden');
+                    nextStepElement.classList.add('fade-in');
+                    
+                    // 初始化特定步骤
+                    if (stepNum === 3) {
+                        // 先重置祝福语显示
+                        resetBlessingLines();
+                        
+                        setTimeout(() => {
+                            startBlessingAnimation();
+                        }, 600);
+                    }
+                    
+                    // 进入红包页面时，重置显示状态
+                    if (stepNum === 5) {
+                        // 显示领取前的界面，隐藏领取后的界面
+                        document.getElementById('redpacketBefore').classList.remove('hidden');
+                        document.getElementById('redpacketAfter').classList.add('hidden');
+                        document.getElementById('redpacketActionBtn').classList.remove('hidden');
+                        document.getElementById('giveupBtn').classList.remove('hidden');
+                        document.getElementById('continueBtn').classList.add('hidden');
+                        document.getElementById('redpacketActionBtn').textContent = '领取红包';
+                    }
+                    
+                    // 如果是最后一步，延迟显示"再玩一次"按钮
+                    if (stepNum === 6) {
+                        // 立即显示所有内容（除了按钮）
+                        // 1.5秒后显示"再玩一次"按钮
+                        setTimeout(() => {
+                            const restartBtn = document.getElementById('restartBtn');
+                            restartBtn.classList.remove('hidden');
+                            restartBtn.style.opacity = '0';
+                            restartBtn.style.animation = 'delayedFadeIn 1s ease 0s forwards';
+                        }, 1500);
+                    }
+                    
+                    // 动画完成后移除类
+                    setTimeout(() => {
+                        nextStepElement.classList.remove('fade-in');
+                        isTransitioning = false;
+                    }, 1100);
+                } else {
+                    isTransitioning = false;
+                }
+            }, 500);
+        }
+        
+        // 收集好运
+        function collectLuck(luckName, button) {
+            collectedLucks++;
+            
+            button.classList.add('flashing');
+            
+            setTimeout(() => {
+                button.classList.remove('flashing');
+                button.classList.add('disappearing');
+                
+                setTimeout(() => {
+                    button.style.visibility = 'hidden';
+                }, 800);
+            }, 500);
+            
+            if (collectedLucks === 1) {
+                setTimeout(() => {
+                    document.getElementById('collectedBtn').classList.remove('hidden');
+                }, 1500);
+            }
+        }
+        
+        // 开始祝福语动画
+        function startBlessingAnimation() {
+            // 清除之前的动画定时器
+            if (blessingAnimationTimeout) {
+                clearTimeout(blessingAnimationTimeout);
+            }
+            
+            const lines = [
+                document.getElementById('line1'),
+                document.getElementById('line2'),
+                document.getElementById('line3'),
+                document.getElementById('line4')
+            ];
+            
+            // 确保所有行都隐藏
+            lines.forEach(line => {
+                line.classList.remove('show');
+            });
+            
+            // 隐藏按钮
+            document.getElementById('receiveBlessingBtn').classList.add('hidden');
+            
+            // 给页面一些时间完成过渡动画
+            setTimeout(() => {
+                // 逐行显示，增加显示间隔时间
+                lines.forEach((line, index) => {
+                    blessingAnimationTimeout = setTimeout(() => {
+                        line.classList.add('show');
+                        
+                        if (index === lines.length - 1) {
+                            blessingAnimationTimeout = setTimeout(() => {
+                                document.getElementById('receiveBlessingBtn').classList.remove('hidden');
+                            }, 800);
+                        }
+                    }, index * 1000); // 1秒间隔
+                });
+            }, 300);
+        }
+        
+        // 放弃领取红包
+        function giveupRedpacket() {
+            // 直接跳转到最后一个页面
+            nextStep(6);
+        }
+        
+        // 显示红包
+        function showRedpacket() {
+            // 加载数据
+            const data = loadRedpacketData();
+            
+            // 如果是第一次领取红包
+            if (data.redpacketCount === 0) {
+                data.firstAmount = generateRedpacketAmount();
+                data.currentAmount = data.firstAmount;
+                data.redpacketCount = 1;
+            } else {
+                data.redpacketCount++;
+                data.currentAmount = generateRedpacketAmount();
+            }
+            
+            // 保存数据
+            saveRedpacketData(data);
+            
+            // 显示红包信息
+            const amountElement = document.getElementById('redpacketAmount');
+            amountElement.textContent = `¥${data.currentAmount}`;
+            
+            const infoElement = document.getElementById('redpacketInfo');
+            infoElement.textContent = `第${data.redpacketCount}次抽红包`;
+            
+            const messageElement = document.getElementById('redpacketMessage');
+            if (data.redpacketCount === 1) {
+                messageElement.textContent = "截图找我兑现哦！";
+            } else {
+                messageElement.textContent = "以第一次抽到的数值为准！";
+            }
+            
+            // 切换显示
+            const beforeElement = document.getElementById('redpacketBefore');
+            const afterElement = document.getElementById('redpacketAfter');
+            
+            // 添加淡出效果
+            beforeElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // 隐藏领取前的界面
+                beforeElement.classList.add('hidden');
+                beforeElement.classList.remove('fade-out');
+                
+                // 显示领取后的界面
+                afterElement.classList.remove('hidden');
+                afterElement.classList.add('fade-in');
+                
+                // 切换按钮
+                document.getElementById('redpacketActionBtn').classList.add('hidden');
+                document.getElementById('giveupBtn').classList.add('hidden');
+                document.getElementById('continueBtn').classList.remove('hidden');
+                
+                // 淡入完成后移除类
+                setTimeout(() => {
+                    afterElement.classList.remove('fade-in');
+                }, 800);
+            }, 500);
+        }
+        
+        // 重新开始
+        function restart() {
+            collectedLucks = 0;
+            
+            // 重新显示所有好运按钮
+            const luckButtons = document.querySelectorAll('.luck-btn');
+            luckButtons.forEach(button => {
+                button.style.visibility = 'visible';
+                button.classList.remove('disappearing', 'flashing');
+            });
+            
+            // 重置按钮状态
+            document.getElementById('collectedBtn').classList.add('hidden');
+            document.getElementById('receiveBlessingBtn').classList.add('hidden');
+            document.getElementById('restartBtn').classList.add('hidden');
+            document.getElementById('restartBtn').style.animation = '';
+            
+            // 重置祝福语显示
+            resetBlessingLines();
+            
+            // 清除祝福语动画定时器
+            if (blessingAnimationTimeout) {
+                clearTimeout(blessingAnimationTimeout);
+                blessingAnimationTimeout = null;
+            }
+            
+            // 重置红包页面显示
+            document.getElementById('redpacketBefore').classList.remove('hidden');
+            document.getElementById('redpacketAfter').classList.add('hidden');
+            document.getElementById('redpacketActionBtn').classList.remove('hidden');
+            document.getElementById('giveupBtn').classList.remove('hidden');
+            document.getElementById('continueBtn').classList.add('hidden');
+            document.getElementById('redpacketActionBtn').textContent = '领取红包';
+            
+            // 回到第一步
+            nextStep(1);
+        }
+        
+        // 初始化
+        window.onload = function() {
+            // 加载红包数据
+            redpacketData = loadRedpacketData();
+            
+            // 初始化按钮状态
+            document.getElementById('collectedBtn').classList.add('hidden');
+            document.getElementById('receiveBlessingBtn').classList.add('hidden');
+            document.getElementById('restartBtn').classList.add('hidden');
+            
+            // 重置祝福语显示
+            resetBlessingLines();
+            
+            // 开始星星动画
+            setTimeout(initStars, 500);
+            
+            // 添加窗口大小调整时的自适应
+            window.addEventListener('resize', function() {
+                // 重新布局好运按钮容器
+                const luckContainer = document.getElementById('luckContainer');
+                if (luckContainer && !luckContainer.classList.contains('hidden')) {
+                    luckContainer.style.minHeight = window.innerHeight < 600 ? '250px' : '320px';
+                }
+            });
+        };
+    </script>
+    <div style="display: none; height: 0; width: 0; overflow: hidden;">
+        <p>本页面为纯前端静态页面，仅供新年祝福娱乐使用</p>
+        <p>不收集用户个人信息，不涉及任何金钱交易</p>
+        <p>所有内容均为模拟效果，请勿截图用于任何交易</p>
+    </div>
+</body>
+</html>
